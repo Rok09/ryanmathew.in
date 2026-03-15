@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ryan Mathew — AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cyan:#00e5ff;
+  --magenta:#ff2d78;
+  --green:#39ff14;
+  --bg:#030712;
+  --bg2:#070e1a;
+  --bg3:#0a1628;
+  --surface:#0d1f3c;
+  --text:#c8dff0;
+  --muted:#5a7a99;
+  --border:rgba(0,229,255,0.15);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ─── BACKGROUND GRID ─── */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+  z-index:0;
+}
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,229,255,0.07) 0%,transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(3,7,18,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Orbitron',monospace;
+  font-weight:700;
+  font-size:1rem;
+  color:var(--cyan);
+  letter-spacing:3px;
+  text-decoration:none;
+}
+.nav-logo span{color:var(--magenta)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.75rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--cyan)}
+
+/* ─── SECTIONS ─── */
+section{
+  position:relative;
+  z-index:1;
+  padding:6rem 3rem;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+/* ─── SECTION LABEL ─── */
+.section-label{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:4px;
+  color:var(--magenta);
+  text-transform:uppercase;
+  margin-bottom:0.5rem;
+}
+.section-title{
+  font-family:'Orbitron',monospace;
+  font-size:2rem;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:3rem;
+  position:relative;
+  display:inline-block;
+}
+.section-title::after{
+  content:'';
+  position:absolute;
+  bottom:-8px;left:0;
+  width:100%;height:2px;
+  background:linear-gradient(90deg,var(--cyan),transparent);
+}
+
+/* ─── HERO ─── */
+#hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding-top:5rem;
+  max-width:1200px;
+  margin:0 auto;
+  padding-left:3rem;
+  padding-right:3rem;
+}
+.hero-tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.75rem;
+  letter-spacing:4px;
+  color:var(--magenta);
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.6s ease both;
+}
+.hero-name{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(2.5rem,7vw,5.5rem);
+  font-weight:900;
+  line-height:1;
+  color:#fff;
+  margin-bottom:0.5rem;
+  animation:fadeUp 0.7s 0.1s ease both;
+  position:relative;
+}
+.hero-name .glitch{
+  position:relative;
+  display:inline-block;
+}
+.hero-name .glitch::before,
+.hero-name .glitch::after{
+  content:attr(data-text);
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+}
+.hero-name .glitch::before{
+  color:var(--cyan);
+  animation:glitch1 4s infinite;
+  clip-path:polygon(0 0,100% 0,100% 35%,0 35%);
+}
+.hero-name .glitch::after{
+  color:var(--magenta);
+  animation:glitch2 4s infinite;
+  clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%);
+}
+@keyframes glitch1{
+  0%,90%,100%{transform:translate(0)}
+  92%{transform:translate(-3px,1px)}
+  94%{transform:translate(3px,-1px)}
+  96%{transform:translate(-2px,0)}
+}
+@keyframes glitch2{
+  0%,90%,100%{transform:translate(0)}
+  91%{transform:translate(3px,1px)}
+  93%{transform:translate(-3px,-1px)}
+  95%{transform:translate(2px,1px)}
+}
+.hero-role{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(1rem,2.5vw,1.5rem);
+  font-weight:400;
+  color:var(--cyan);
+  letter-spacing:3px;
+  margin-bottom:2rem;
+  animation:fadeUp 0.7s 0.2s ease both;
+}
+.hero-desc{
+  max-width:600px;
+  color:var(--text);
+  font-size:1.1rem;
+  line-height:1.8;
+  margin-bottom:2.5rem;
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+.hero-stats{
+  display:flex;
+  gap:3rem;
+  margin-bottom:3rem;
+  animation:fadeUp 0.7s 0.4s ease both;
+}
+.stat{
+  border-left:2px solid var(--cyan);
+  padding-left:1rem;
+}
+.stat-num{
+  font-family:'Orbitron',monospace;
+  font-size:1.8rem;
+  font-weight:700;
+  color:#fff;
+}
+.stat-num span{color:var(--cyan)}
+.stat-label{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:2px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.hero-links{
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+  animation:fadeUp 0.7s 0.5s ease both;
+}
+.btn{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.75rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:0.75rem 1.75rem;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  text-decoration:none;
+  transition:all 0.2s;
+  position:relative;
+  overflow:hidden;
+  display:inline-block;
+}
+.btn::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--cyan);
+  transform:translateX(-100%);
+  transition:transform 0.2s;
+  z-index:-1;
+}
+.btn:hover::before{transform:translateX(0)}
+.btn:hover{color:var(--bg);border-color:var(--cyan)}
+.btn-ghost{border-color:var(--muted);color:var(--muted)}
+.btn-ghost::before{background:var(--muted)}
+.btn-ghost:hover{color:var(--bg)}
+
+/* ─── SKILLS ─── */
+#skills{border-top:1px solid var(--border)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.skill-group{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  padding:1.5rem;
+  position:relative;
+  transition:border-color 0.2s;
+}
+.skill-group::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--cyan),transparent);
+}
+.skill-group:hover{border-color:rgba(0,229,255,0.4)}
+.skill-group-title{
+  font-family:'Orbitron',monospace;
+  font-size:0.7rem;
+  letter-spacing:3px;
+  color:var(--cyan);
+  text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.7rem;
+  padding:0.3rem 0.7rem;
+  border:1px solid rgba(0,229,255,0.2);
+  color:var(--text);
+  background:rgba(0,229,255,0.04);
+  letter-spacing:1px;
+  transition:all 0.2s;
+}
+.tag:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,0.1)}
+
+/* ─── EXPERIENCE ─── */
+#experience{border-top:1px solid var(--border)}
+.exp-item{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:2rem;
+  margin-bottom:3rem;
+  padding-bottom:3rem;
+  border-bottom:1px solid var(--border);
+}
+.exp-item:last-child{border-bottom:none}
+.exp-meta{padding-top:0.25rem}
+.exp-period{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:2px;
+  color:var(--magenta);
+  text-transform:uppercase;
+  margin-bottom:0.5rem;
+}
+.exp-company{
+  font-family:'Orbitron',monospace;
+  font-size:0.8rem;
+  color:var(--cyan);
+  letter-spacing:1px;
+}
+.exp-loc{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.65rem;
+  color:var(--muted);
+  letter-spacing:1px;
+  margin-top:0.3rem;
+}
+.exp-title{
+  font-family:'Orbitron',monospace;
+  font-size:1.1rem;
+  color:#fff;
+  margin-bottom:0.75rem;
+}
+.exp-desc{color:var(--text);margin-bottom:1rem;font-size:1rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.exp-bullets li{
+  font-size:0.95rem;
+  color:var(--text);
+  padding-left:1.5rem;
+  position:relative;
+}
+.exp-bullets li::before{
+  content:'▸';
+  position:absolute;
+  left:0;
+  color:var(--cyan);
+}
+
+/* ─── PROJECTS ─── */
+#projects{border-top:1px solid var(--border)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+.project-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  padding:1.75rem;
+  position:relative;
+  transition:all 0.25s;
+  overflow:hidden;
+}
+.project-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:3px;height:100%;
+  background:var(--cyan);
+  transform:scaleY(0);
+  transform-origin:top;
+  transition:transform 0.25s;
+}
+.project-card:hover{border-color:rgba(0,229,255,0.4);background:var(--bg3)}
+.project-card:hover::before{transform:scaleY(1)}
+.project-card.accent::before{background:var(--magenta)}
+.project-card.accent2::before{background:var(--green)}
+.project-dot{
+  display:inline-block;
+  width:10px;height:10px;
+  border-radius:50%;
+  background:var(--cyan);
+  margin-bottom:1rem;
+  box-shadow:0 0 8px var(--cyan);
+}
+.project-dot.magenta{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+.project-dot.green{background:var(--green);box-shadow:0 0 8px var(--green)}
+.project-dot.amber{background:#ffb300;box-shadow:0 0 8px #ffb300}
+.project-name{
+  font-family:'Orbitron',monospace;
+  font-size:0.95rem;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:0.5rem;
+  letter-spacing:1px;
+}
+.project-tagline{
+  font-size:0.85rem;
+  color:var(--muted);
+  font-family:'Share Tech Mono',monospace;
+  letter-spacing:1px;
+  margin-bottom:1rem;
+}
+.project-stack{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.65rem;
+  color:var(--cyan);
+  letter-spacing:1px;
+  margin-bottom:1rem;
+  opacity:0.8;
+}
+.project-desc{font-size:0.95rem;color:var(--text);line-height:1.7;margin-bottom:1rem}
+.project-bullets{list-style:none;display:flex;flex-direction:column;gap:0.4rem}
+.project-bullets li{
+  font-size:0.85rem;
+  color:var(--muted);
+  padding-left:1.2rem;
+  position:relative;
+}
+.project-bullets li::before{content:'›';position:absolute;left:0;color:var(--cyan)}
+.project-client{
+  margin-top:1rem;
+  padding-top:1rem;
+  border-top:1px solid var(--border);
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:2px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.project-client span{color:var(--cyan)}
+
+/* ─── CLIENTS ─── */
+#clients{border-top:1px solid var(--border)}
+.clients-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.client-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  padding:1.5rem;
+  transition:all 0.2s;
+  position:relative;
+}
+.client-card::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--magenta),transparent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.3s;
+}
+.client-card:hover{border-color:rgba(255,45,120,0.3)}
+.client-card:hover::after{transform:scaleX(1)}
+.client-name{
+  font-family:'Orbitron',monospace;
+  font-size:0.85rem;
+  color:#fff;
+  margin-bottom:0.4rem;
+  letter-spacing:1px;
+}
+.client-industry{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.65rem;
+  color:var(--magenta);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:0.75rem;
+}
+.client-solution{font-size:0.85rem;color:var(--muted)}
+
+/* ─── CONTACT ─── */
+#contact{border-top:1px solid var(--border)}
+.contact-wrapper{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:start;
+}
+.contact-intro{font-size:1.1rem;color:var(--text);line-height:1.8;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-item{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:1rem;
+  border:1px solid var(--border);
+  background:var(--bg2);
+  text-decoration:none;
+  color:var(--text);
+  transition:all 0.2s;
+}
+.contact-item:hover{border-color:var(--cyan);color:var(--cyan)}
+.contact-icon{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.7rem;
+  color:var(--cyan);
+  letter-spacing:2px;
+  min-width:60px;
+}
+.contact-val{font-family:'Share Tech Mono',monospace;font-size:0.8rem;letter-spacing:1px}
+.contact-certs{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  padding:2rem;
+  position:relative;
+}
+.contact-certs::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--magenta),var(--cyan));
+}
+.cert-title{
+  font-family:'Orbitron',monospace;
+  font-size:0.7rem;
+  letter-spacing:3px;
+  color:var(--cyan);
+  text-transform:uppercase;
+  margin-bottom:1.25rem;
+}
+.cert-list{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+.cert-list li{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.75rem;
+  color:var(--text);
+  letter-spacing:1px;
+  padding-left:1.5rem;
+  position:relative;
+}
+.cert-list li::before{content:'✦';position:absolute;left:0;color:var(--magenta);font-size:0.6rem;top:2px}
+
+/* ─── FOOTER ─── */
+footer{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:2rem 3rem;
+  border-top:1px solid var(--border);
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:3px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+footer span{color:var(--cyan)}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ─── SCAN LINE ─── */
+.scanline{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:2px;
+  background:rgba(0,229,255,0.06);
+  animation:scan 8s linear infinite;
+  pointer-events:none;
+  z-index:200;
+}
+@keyframes scan{from{top:-2px}to{top:100vh}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.5rem}
+  #hero{padding-left:1.5rem;padding-right:1.5rem}
+  .exp-item{grid-template-columns:1fr}
+  .contact-wrapper{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">R<span>M</span></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-tag">// initializing profile_v2026.exe</p>
+  <h1 class="hero-name">
+    <span class="glitch" data-text="Ryan Mathew">Ryan Mathew</span>
+  </h1>
+  <p class="hero-role">AI Engineer &nbsp;/&nbsp; Computer Vision &nbsp;/&nbsp; Biometric Systems</p>
+  <p class="hero-desc">
+    Building production-grade computer vision systems and biometric infrastructure at enterprise scale.
+    Pioneered AI/ML division at PayGURU — from zero to 300+ devices across nationwide deployments.
+    CEH certified. Team lead. Systems architect.
+  </p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">300<span>+</span></div>
+      <div class="stat-label">Devices Managed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">95<span>%</span></div>
+      <div class="stat-label">Model Accuracy</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6<span>+</span></div>
+      <div class="stat-label">Engineers Led</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2<span>yr</span></div>
+      <div class="stat-label">Production AI</div>
+    </div>
+  </div>
+  <div class="hero-links">
+    <a class="btn" href="mailto:ryan.mathew.a@gmail.com">Hire Me</a>
+    <a class="btn btn-ghost" href="https://github.com/Rok09" target="_blank">GitHub</a>
+    <a class="btn btn-ghost" href="https://linkedin.com/in/ryanmathew-a37623244" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">// sys.load("capabilities")</p>
+  <h2 class="section-title">Technical Arsenal</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <p class="skill-group-title">Machine Learning & Vision</p>
+      <div class="tags">
+        <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">YOLOv8</span>
+        <span class="tag">OpenCV</span><span class="tag">DeepFace</span><span class="tag">InsightFace</span>
+        <span class="tag">ArcFace</span><span class="tag">FAISS</span><span class="tag">CUDA</span>
+        <span class="tag">OCR</span><span class="tag">Pose Estimation</span><span class="tag">ANPR</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Systems & Infrastructure</p>
+      <div class="tags">
+        <span class="tag">Flask</span><span class="tag">FastAPI</span><span class="tag">Docker</span>
+        <span class="tag">REST APIs</span><span class="tag">WebSockets</span><span class="tag">PyQt5</span>
+        <span class="tag">Ngrok</span><span class="tag">ISAPI Protocol</span><span class="tag">NFC/UHF</span>
+        <span class="tag">WhatsApp API</span><span class="tag">asyncio</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Biometric Hardware</p>
+      <div class="tags">
+        <span class="tag">Hikvision</span><span class="tag">ZKTeco</span><span class="tag">eSSL</span>
+        <span class="tag">BioMax</span><span class="tag">Dahua</span><span class="tag">Timewatch</span>
+        <span class="tag">ISUP Listening</span><span class="tag">pyzk</span><span class="tag">TCP/IP</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Data & Cloud</p>
+      <div class="tags">
+        <span class="tag">MySQL</span><span class="tag">MariaDB</span><span class="tag">MongoDB</span>
+        <span class="tag">MS SQL Server</span><span class="tag">Oracle</span><span class="tag">PySpark</span>
+        <span class="tag">Pandas</span><span class="tag">ETL Pipelines</span><span class="tag">Azure</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Security</p>
+      <div class="tags">
+        <span class="tag">EC-Council CEH</span><span class="tag">Ethical Hacking</span>
+        <span class="tag">Network Security</span><span class="tag">Nmap</span>
+        <span class="tag">Fernet Encryption</span><span class="tag">AES</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Deployment & Tools</p>
+      <div class="tags">
+        <span class="tag">PyInstaller</span><span class="tag">PowerShell</span><span class="tag">Batch</span>
+        <span class="tag">Amazon SES</span><span class="tag">SMTP</span><span class="tag">APScheduler</span>
+        <span class="tag">openpyxl</span><span class="tag">ReportLab</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">// query work_history</p>
+  <h2 class="section-title">Experience</h2>
+
+  <div class="exp-item reveal">
+    <div class="exp-meta">
+      <p class="exp-period">Jan 2024 — Present</p>
+      <p class="exp-company">PayGURU Technosoft</p>
+      <p class="exp-loc">Vadodara, Gujarat</p>
+    </div>
+    <div>
+      <h3 class="exp-title">AI Engineer / Python Team Lead</h3>
+      <p class="exp-desc">Pioneered the AI/ML division from scratch — transformed a traditional HRMS company into an AI-first biometric intelligence platform. Sole architect of Vision Sphere, a nationwide system controlling 300+ devices.</p>
+      <ul class="exp-bullets">
+        <li>Trained custom YOLOv8 models achieving <strong style="color:#fff">95% accuracy</strong> for smoke and threat detection; reduced false positives by ~40% via CUDA-accelerated pipelines</li>
+        <li>Built AI surveillance system for UAE client — 70+ cameras, sub-100ms inference, ~60% reduction in manual monitoring</li>
+        <li>Resolved CGNAT camera stream instability by redesigning architecture using Flask proxy + Ngrok HTTP Listening</li>
+        <li>Leading R&D across computer vision, OCR document verification, NFC/UHF reader integration, and visitor management</li>
+        <li>Lead team of 6+ engineers — code reviews, architecture decisions, technical mentorship</li>
+        <li>Built multi-modal ACS (fingerprint, NFC, UHF RFID, barriers) for Atul Chemicals; WhatsApp notification system for Lanxess</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item reveal">
+    <div class="exp-meta">
+      <p class="exp-period">Jul 2021 — Apr 2022</p>
+      <p class="exp-company">Herbo-Med Pvt. Ltd.</p>
+      <p class="exp-loc">Full Stack Developer</p>
+    </div>
+    <div>
+      <h3 class="exp-title">Full Stack Developer</h3>
+      <p class="exp-desc">Led team of 6 delivering a full e-commerce platform within 5 months.</p>
+      <ul class="exp-bullets">
+        <li>Architected database schema, vendor integrations, and payment workflows for 60+ products</li>
+        <li>Built analytics dashboard for order metrics and customer trends enabling data-driven inventory optimization</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">// ls -la ./projects</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-dot"></div>
+      <p class="project-name">Vision Sphere</p>
+      <p class="project-tagline">Nationwide Biometric Device Platform</p>
+      <p class="project-stack">Python · PyQt5 · Flask · FastAPI · WebSockets · MySQL</p>
+      <p class="project-desc">Sole architect of a nationwide platform managing 300+ biometric devices across enterprise clients — health monitoring, OTA updates, remote config, real-time event streaming.</p>
+      <ul class="project-bullets">
+        <li>Unified Hikvision, ZKTeco, and eSSL via single platform</li>
+        <li>Real-time device health monitoring with automated alerting</li>
+        <li>REST API + WebSocket bidirectional infrastructure</li>
+      </ul>
+      <p class="project-client">Clients: <span>MG Motors · Atul Chemicals · Lanxess India</span></p>
+    </div>
+
+    <div class="project-card accent reveal">
+      <div class="project-dot magenta"></div>
+      <p class="project-name">AI Camera Suite</p>
+      <p class="project-tagline">Intelligent Surveillance Platform</p>
+      <p class="project-stack">Python · YOLOv8 · OpenCV · DeepFace · TensorFlow · CUDA</p>
+      <p class="project-desc">Multi-module computer vision platform — smoke detection, violence detection, weapons detection, ANPR, posture analysis, face recognition, and object detection.</p>
+      <ul class="project-bullets">
+        <li>95% accuracy on custom-trained YOLOv8 models</li>
+        <li>12.0 FPS multi-person detection with confidence scoring</li>
+        <li>Sub-100ms face recognition inference latency</li>
+        <li>ANPR pipeline: localization → OCR → DB match → grant/deny</li>
+      </ul>
+      <p class="project-client">Deployment: <span>Enterprise · Industrial · Public Safety</span></p>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-dot"></div>
+      <p class="project-name">PunchDataMax</p>
+      <p class="project-tagline">Enterprise Attendance Data Collection</p>
+      <p class="project-stack">Python · MySQL · Hikvision API · BioMax · ZK/eSSL · Timewatch · Dahua · Fernet</p>
+      <p class="project-desc">Multi-protocol attendance collection engine — pulls punch records from 5 device families, deduplicates, normalizes, and centralizes in real-time. Zero manual entry.</p>
+      <ul class="project-bullets">
+        <li>Multi-threaded concurrent device processing</li>
+        <li>Smart sync checkpoints — no data gaps on restart</li>
+        <li>Graceful degradation: works without DB connectivity</li>
+        <li>Fernet-encrypted credentials, full audit trail</li>
+      </ul>
+      <p class="project-client">Platform: <span>PayGURU Enterprise</span></p>
+    </div>
+
+    <div class="project-card accent2 reveal">
+      <div class="project-dot green"></div>
+      <p class="project-name">EzeeCanteen</p>
+      <p class="project-tagline">Smart Real-Time Canteen Management</p>
+      <p class="project-stack">Python · Flask · MySQL (AES) · WebSockets · Thermal Print · Biometric APIs</p>
+      <p class="project-desc">End-to-end canteen automation — biometric auth → instant sync → meal tagging → thermal print → encrypted log. Live color-coded dashboard with 3 operating modes.</p>
+      <ul class="project-bullets">
+        <li>100% automation — zero manual entry from tap to log</li>
+        <li>Device-based, time-based, and custom operating modes</li>
+        <li>Daily & monthly analytics exported to Excel</li>
+        <li>Multi-tenant AES-encrypted, license-validated per site</li>
+      </ul>
+      <p class="project-client">Clients: <span>Arvind Mills · Solenis</span></p>
+    </div>
+
+    <div class="project-card accent reveal">
+      <div class="project-dot magenta"></div>
+      <p class="project-name">Device Blocker</p>
+      <p class="project-tagline">Hikvision Access Control Automation</p>
+      <p class="project-stack">Python · MySQL/MariaDB · Hikvision ISAPI · SMTP · Fernet</p>
+      <p class="project-desc">Automated 3-loop background service: Filter (30 min) → Executor (20 min) → Midnight Cleanup. Manages BLOCK/UNBLOCK/DELETE across enterprise Hikvision fleets.</p>
+      <ul class="project-bullets">
+        <li>View-driven rules — add a MySQL VIEW, Blocker picks it up</li>
+        <li>Self-healing watchdog with 3 restart attempts</li>
+        <li>Daily Excel email reports + CSV audit logs</li>
+        <li>Encrypted credentials, PID heartbeat monitoring</li>
+      </ul>
+      <p class="project-client">Version: <span>1.0 — Released March 2026</span></p>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-dot amber"></div>
+      <p class="project-name">RealTimeBlocker</p>
+      <p class="project-tagline">Capacity-Based Employee Management</p>
+      <p class="project-stack">Python · Flask · FastAPI · asyncio · MySQL</p>
+      <p class="project-desc">Live attendance monitor that enforces per-site worker capacity by auto-blocking excess employees across Hikvision devices as punch-ins happen.</p>
+      <ul class="project-bullets">
+        <li>Resolved WinError 10048 socket exhaustion via HTTP connection pooling</li>
+        <li>Async architecture for concurrent device management</li>
+      </ul>
+      <p class="project-client">Clients: <span>MG Motors · Atul Chemicals</span></p>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-dot"></div>
+      <p class="project-name">UAE AI Surveillance</p>
+      <p class="project-tagline">70-Camera Network, 10 Locations</p>
+      <p class="project-stack">Python · YOLOv8 · OpenCV · DeepFace · FastAPI · WhatsApp API</p>
+      <p class="project-desc">Full AI surveillance platform for UAE car service center — YOLO + OCR + ANPR pipeline, facial recognition, WhatsApp/email alerts.</p>
+      <ul class="project-bullets">
+        <li>~60% reduction in manual monitoring effort</li>
+        <li>Sub-100ms inference latency at 70+ cameras</li>
+        <li>300+ camera rollout planned</li>
+      </ul>
+      <p class="project-client">Scale: <span>10 Locations · 300+ Camera Rollout</span></p>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-dot magenta"></div>
+      <p class="project-name">Emergency Personnel Tracker</p>
+      <p class="project-tagline">Industrial Safety System</p>
+      <p class="project-stack">Python · YOLOv8 · Hikvision SDK · MySQL · PyQt5</p>
+      <p class="project-desc">Real-time personnel accountability for chemical factories — live headcount per zone during gas/fire emergencies, eliminating manual punch-out processes.</p>
+      <ul class="project-bullets">
+        <li>Live count: ENTERED: 13 | INSIDE: 23 per zone</li>
+        <li>Integrated with existing Hikvision biometric devices</li>
+        <li>Improves search & rescue decision speed dramatically</li>
+      </ul>
+      <p class="project-client">Clients: <span>Atul Chemicals</span></p>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-dot green"></div>
+      <p class="project-name">PreIntimation Mailer</p>
+      <p class="project-tagline">Contractor Compliance System</p>
+      <p class="project-stack">Python · SMTP · Amazon SES · openpyxl · APScheduler</p>
+      <p class="project-desc">Automated contractor compliance alerts — monitors work orders, labour licences, and WC policies; sends timing-based emails 30/15/7/1 days before expiry with Excel reports.</p>
+      <ul class="project-bullets">
+        <li>Dual email flows: contractor alerts + management master reports</li>
+        <li>Deployed as background Windows service</li>
+      </ul>
+      <p class="project-client">Client: <span>Lanxess India</span></p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <p class="section-label">// SELECT * FROM enterprise_clients</p>
+  <h2 class="section-title">Key Clients</h2>
+  <div class="clients-grid">
+    <div class="client-card reveal">
+      <p class="client-name">MG Motors</p>
+      <p class="client-industry">Automotive</p>
+      <p class="client-solution">Vision Sphere · AI Surveillance · RealTimeBlocker · Access Control</p>
+    </div>
+    <div class="client-card reveal">
+      <p class="client-name">Atul Chemicals</p>
+      <p class="client-industry">Chemical Manufacturing</p>
+      <p class="client-solution">Multi-modal ACS · Emergency Personnel Tracking · Vision Sphere</p>
+    </div>
+    <div class="client-card reveal">
+      <p class="client-name">Lanxess India</p>
+      <p class="client-industry">Specialty Chemicals</p>
+      <p class="client-solution">CLMS · PreIntimationMailer · Contractor Compliance · WhatsApp Alerts</p>
+    </div>
+    <div class="client-card reveal">
+      <p class="client-name">UAE Car Service Center</p>
+      <p class="client-industry">Automotive Services</p>
+      <p class="client-solution">70+ Camera AI Surveillance · ANPR · Face Recognition · WhatsApp Alerts</p>
+    </div>
+    <div class="client-card reveal">
+      <p class="client-name">Arvind Mills</p>
+      <p class="client-industry">Textile Manufacturing</p>
+      <p class="client-solution">EzeeCanteen — Smart Canteen Management System</p>
+    </div>
+    <div class="client-card reveal">
+      <p class="client-name">Solenis</p>
+      <p class="client-industry">Specialty Chemicals</p>
+      <p class="client-solution">EzeeCanteen (Prospect)</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">// open_channel()</p>
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-wrapper">
+    <div class="reveal">
+      <p class="contact-intro">
+        Available for senior AI/ML engineering roles, computer vision consulting, and biometric system projects.
+        Based in Vadodara, Gujarat — open to remote.
+      </p>
+      <div class="contact-links">
+        <a class="contact-item" href="mailto:ryan.mathew.a@gmail.com">
+          <span class="contact-icon">EMAIL</span>
+          <span class="contact-val">ryan.mathew.a@gmail.com</span>
+        </a>
+        <a class="contact-item" href="tel:+919879539606">
+          <span class="contact-icon">PHONE</span>
+          <span class="contact-val">+91 9879539606</span>
+        </a>
+        <a class="contact-item" href="https://github.com/Rok09" target="_blank">
+          <span class="contact-icon">GITHUB</span>
+          <span class="contact-val">github.com/Rok09</span>
+        </a>
+        <a class="contact-item" href="https://linkedin.com/in/ryanmathew-a37623244" target="_blank">
+          <span class="contact-icon">LINKEDIN</span>
+          <span class="contact-val">linkedin.com/in/ryanmathew-a37623244</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-certs reveal">
+      <p class="cert-title">// Certifications</p>
+      <ul class="cert-list">
+        <li>EC-Council Certified Ethical Hacker (CEH)</li>
+        <li>Python Professional Certificate — OpenEDG</li>
+        <li>Career Essentials in Generative AI — Microsoft</li>
+        <li>Advanced Business Analytics — CU Boulder</li>
+        <li>SQL Intermediate — HackerRank</li>
+        <li>Agile Project Management — Atlassian</li>
+      </ul>
+      <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)">
+        <p class="cert-title">// Education</p>
+        <ul class="cert-list">
+          <li>MCA — Chandigarh University, Mohali (2022–2024)</li>
+          <li>BCA — St. Xavier's College, Ahmedabad (2019–2022)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Ryan Mathew</span> &nbsp;·&nbsp; AI Engineer &nbsp;·&nbsp; PayGURU Technosoft &nbsp;·&nbsp; <span>March 2026</span>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
